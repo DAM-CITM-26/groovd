@@ -33,7 +33,7 @@ La pantalla principal: el carrusel «Popular this week» con los 5 contenidos m�
 
 - Buscar (pantalla, guarda el estado `texto` y `tipo`, y llama a `useBusqueda(texto)`)
   - useBusqueda (hook) → pide los datos a `pedirBusqueda()` en api.js
-  - filtrarPorTexto y filtrarPorTipo (lógica) → filtran los resultados
+  - filtrarPorTipo (lógica) → filtra los resultados por el chip elegido
   - Chips (molécula) → permite cambiar el tipo
   - ListaContenidos (organismo) → muestra FilaContenido (molécula)
   - Vacio, Cargando y ErrorCarga → muestran los estados correspondientes
@@ -99,7 +99,6 @@ La pantalla Buscar permite consultar canciones, álbumes y podcasts en iTunes. U
 | — | hooks/useBusqueda.js | Hook | Gestiona la búsqueda, el debounce de 500 ms y los estados `{ resultados, cargando, error, reintentar }` |
 | PantallaBuscar({ estado }) | pages/Buscar.jsx | Pantalla | Controla el texto y el tipo seleccionado, y muestra los resultados |
 | Filtrar por tipo | utils/contenidos.js: `filtrarPorTipo` | Lógica | Filtra los resultados según el tipo seleccionado |
-| — | utils/contenidos.js: `filtrarPorTexto` | Lógica | Filtra los resultados por coincidencia de texto en el título o el artista |
 
 - Buscar (pantalla): utiliza un input controlado para guardar el texto y `useRef` para enfocar automáticamente el campo de búsqueda al entrar en la pantalla.
   - Si el campo está vacío → Vacio: «Escribe para buscar».
