@@ -117,3 +117,4 @@ Queremos que seas un copiloto, no que nos hagas el trabajo. En la Sprint Review 
 - 14/11  En JSX es `className`, no `class`, y `style` es un objeto (`style={{ background: '…' }}`), no un texto.
 - 14/11  La `key` va en el `.map()` y es el `id` del elemento, no la posición.
 - 25/11  Feedback del Sprint 1: los colores, en una clase del CSS mejor que con `style`; y una función con nombre claro (`ordenarPorEscuchas`) se lee mejor que un truco (`masEscuchados(lista, lista.length)`).
+- 30/11  `addEventListener` solo dentro de un hook, en un `useEffect` y con su `removeEventListener` en la limpieza (como `useEnLinea`); nunca en un componente.
