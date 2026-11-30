@@ -29,3 +29,4 @@ La app usa React Router. Todas las rutas están dentro de una ruta padre con el 
 - **Barra de pestañas** (`components/BarraPestanas.jsx`): un `NavLink` por sección. `NavLink` da `isActive` y se usa para poner la clase `activa` del CSS. Inicio lleva `end` para no marcarse en las demás direcciones.
 - **Enlaces dentro de la app:** `Link` (por ejemplo, «Volver al inicio»). Cambian de pantalla sin recargar.
 - **En la referencia** las direcciones llevaban `#` (`#/buscar`) y `app.js` elegía la pantalla a mano; aquí lo hace React Router.
+- **A la ficha:** cada tarjeta del carrusel (`TarjetaPopular`) y cada fila de las listas (`FilaContenido`, en Inicio y en Buscar) es un `Link` a `/contenido/:id`.
