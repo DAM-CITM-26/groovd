@@ -7,7 +7,7 @@ La pantalla principal: el carrusel «Popular this week» con los 5 contenidos m�
 | EtiquetaTipo({ tipo })                   | components/EtiquetaTipo.jsx        | Átomo     | tipo                                 |
 | Caratula({ contenido })                  | components/Caratula.jsx            | Átomo     | contenido (enseña `contenido.imagen`) |
 | Vacio({ icono, texto })                  | components/Vacio.jsx               | Átomo     | icono, texto                         |
-| TarjetaPopular({ contenido, puesto })    | components/TarjetaPopular.jsx      | Molécula  | contenido, puesto (posición en el carrusel) |
+| TarjetaPopular({ contenido, puesto })    | components/TarjetaPopular.jsx      | Molécula  | contenido (enseña su puesto en el top y su tipo) |
 | FilaContenido({ contenido })             | components/FilaContenido.jsx       | Molécula  | contenido (artista · género · año)   |
 | Chips({ nombre, opciones, valor })       | components/Chips.jsx               | Molécula  | opciones, valor, onCambio            |
 | CarruselPopular({ contenidos })          | components/CarruselPopular.jsx     | Organismo | contenidos                           |
