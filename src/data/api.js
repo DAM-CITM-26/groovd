@@ -50,7 +50,7 @@ function adaptarDeItunes(resultado) {
     tipo,
     anio: Number(resultado.releaseDate.slice(0, 4)),
     genero: resultado.primaryGenreName,
-    imagen: resultado.artworkUrl100,
+    imagen: resultado.artworkUrl100.replace('100x100', '600x600'),
   }
 }
 
@@ -67,18 +67,19 @@ export async function pedirContenido(id) {
 }
 
 
+// Una búsqueda en iTunes con un filtro (canciones, álbumes o podcasts), adaptada a nuestro modelo.
+// El texto va con encodeURIComponent para que espacios y tildes no rompan la dirección.
 async function buscarEn(texto, filtro) {
-    const respuesta = await fetch(`${ITUNES}/search?term=${encodeURIComponent(texto)}&${filtro}&limit=10&country=es`)
-    if (!respuesta.ok) throw new Error('No se ha podido buscar')
-
-    const datos = await respuesta.json()
-    return datos.results.map(adaptarDeItunes)
+  const respuesta = await fetch(`${ITUNES}/search?term=${encodeURIComponent(texto)}&${filtro}&limit=10&country=es`)
+  if (!respuesta.ok) throw new Error('No se ha podido buscar')
+  const datos = await respuesta.json()
+  return datos.results.map(adaptarDeItunes)
 }
 
+// Busca el texto en canciones, álbumes y podcasts (10 de cada) y los devuelve juntos
 export async function pedirBusqueda(texto) {
-    const canciones = await buscarEn(texto, 'media=music&entity=song')
-    const albumes = await buscarEn(texto, 'media=music&entity=album')
-    const podcasts = await buscarEn(texto, 'media=podcast')
-
-    return [...canciones, ...albumes, ...podcasts]
+  const canciones = await buscarEn(texto, 'media=music&entity=song')
+  const albumes = await buscarEn(texto, 'media=music&entity=album')
+  const podcasts = await buscarEn(texto, 'media=podcast')
+  return [...canciones, ...albumes, ...podcasts]
 }
