@@ -20,6 +20,36 @@ npm run dev
 
 Y abrir http://localhost:5173 (en Chrome, modo móvil con F12 y Ctrl+Shift+M).
 
+Después de cada `git pull`, volver a hacer `npm install` por si hay dependencias nuevas (por ejemplo, `react-router-dom`).
+
+## Qué hace (Sprint 2)
+
+| Dirección | Pantalla |
+|---|---|
+| `/` | Inicio: lo más popular de la semana en iTunes (canciones, álbumes y podcasts), con chips por tipo |
+| `/buscar` | Buscar: búsqueda en iTunes con debounce y chips por tipo |
+| `/contenido/:id` | Ficha de una canción, un álbum o un podcast |
+| cualquier otra | «Esta página no existe» |
+
+Todas comparten la cabecera, el aviso de sin conexión y la barra de pestañas (React Router, rutas anidadas con `Outlet`). El árbol de rutas está en `docs/rutas.md`.
+
+## De dónde vienen los datos
+
+De la API de iTunes, que no pide clave y funciona desde el navegador:
+
+- Los tops: `https://itunes.apple.com/es/rss/topsongs/limit=10/json` (y `topalbums`, `toppodcasts`)
+- Un contenido por su id: `https://itunes.apple.com/lookup?id=…&country=es`
+- La búsqueda: `https://itunes.apple.com/search?term=…&country=es`
+
+Todas las llamadas están en `src/data/api.js`, que adapta la respuesta a nuestro modelo (`docs/datos.md`). iTunes no da el número de escuchas: por eso enseñamos el puesto en el top, el género y el año.
+
+## Los estados de los datos (y cómo provocarlos)
+
+- **Cargando:** F12 → Network → «Slow 4G».
+- **Error con «Reintentar»:** F12 → Network → clic derecho en la petición a iTunes → «Block request URL» → recargar. Al desbloquear y pulsar «Reintentar», carga.
+- **Sin resultados:** buscar algo que no existe (por ejemplo, «zzzzqqq»).
+- **Sin conexión:** F12 → Network → «Offline». Sale un aviso; al volver la conexión, los datos se recargan solos.
+
 ## Enlaces
 
 - Trello: https://trello.com/b/e3QB9uqg/dam-adriana-lucia-paula-sergi
@@ -27,8 +57,9 @@ Y abrir http://localhost:5173 (en Chrome, modo móvil con F12 y Ctrl+Shift+M).
 
 ## Carpetas
 
-- `src/components`: componentes reutilizables (átomos, moléculas y organismos)
-- `src/pages`: una pantalla por fichero
-- `src/data`: datos de ejemplo
-- `src/utils`: funciones puras (filtrar, ordenar, calcular)
-- `docs`: modelo de datos (`datos.md`) y componentes de cada pantalla (`componentes.md`)
+- `src/data/api.js`: las únicas llamadas a la API (iTunes); adapta los datos a nuestros nombres
+- `src/hooks`: custom hooks con el estado y los efectos (`usePopulares`, `useContenido`, `useBusqueda`, `useEnLinea`)
+- `src/utils`: funciones puras (ordenar y filtrar)
+- `src/components`: componentes reutilizables (átomos, moléculas y organismos), que solo pintan
+- `src/pages`: una pantalla por fichero y el `Layout` común
+- `docs`: modelo de datos (`datos.md`), componentes de cada pantalla (`componentes.md`) y árbol de rutas (`rutas.md`)
