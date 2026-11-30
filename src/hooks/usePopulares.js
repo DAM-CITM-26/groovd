@@ -21,7 +21,7 @@ export function usePopulares() {
       try {
         const populares = await pedirPopulares()
         if (activo) setContenidos(populares)
-      } catch (e) {
+      } catch {
         if (activo) setError('No se han podido cargar los populares. Comprueba la conexión.')
       } finally {
         if (activo) setCargando(false)

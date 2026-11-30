@@ -21,7 +21,7 @@ export function useContenido(id) {
       try {
         const encontrado = await pedirContenido(id)
         if (activo) setContenido(encontrado)
-      } catch (e) {
+      } catch {
         if (activo) setError('No se ha podido cargar el contenido. Comprueba la conexión.')
       } finally {
         if (activo) setCargando(false)
