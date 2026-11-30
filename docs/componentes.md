@@ -118,3 +118,17 @@ La pantalla Buscar permite consultar canciones, álbumes y podcasts en iTunes. U
 - Cancela el temporizador anterior si el usuario sigue escribiendo.
 - No realiza ninguna petición si el texto está vacío.
 - Devuelve los resultados y los estados de carga y error, además de la función `reintentar`.
+## Conexión (Sprint 2)
+
+Si se va la conexión, la app lo avisa y, cuando vuelve, recarga sola los datos (sin pulsar «Reintentar»).
+
+| En la referencia | En React | Nivel | Qué hace |
+|---|---|---|---|
+| — (ejemplo `useEnLinea` de la clase de API) | hooks/useEnLinea.js | Hook | Escucha los eventos `online` y `offline` del navegador en un `useEffect` (con su limpieza) y devuelve `true` o `false` |
+| — (ejemplo `AvisoConexion` de la clase de API) | components/AvisoConexion.jsx | Átomo | Solo pinta: si no hay conexión, «Sin conexión. Se actualizará solo cuando vuelva.» (clase `aviso`, `role="status"`) |
+
+- Layout (pantalla): pinta AvisoConexion debajo del `<main>`, así sale en todas las pantallas.
+- usePopulares, useContenido y useBusqueda usan `useEnLinea()`:
+  - sin conexión, el efecto no pide nada (`if (!enLinea) return`) y se conservan los datos que ya se veían;
+  - `enLinea` es una dependencia del efecto: al volver la conexión, el efecto se repite y los datos se recargan solos.
+- «Reintentar» se mantiene para cuando hay conexión pero la API falla (por ejemplo, al bloquear la petición en Network).

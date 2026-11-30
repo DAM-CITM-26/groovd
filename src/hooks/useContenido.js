@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { pedirContenido } from '../data/api.js'
+import { useEnLinea } from './useEnLinea.js'
 
 // El contenido de la ficha: lo pide a la API y avisa de si carga, falla o no existe.
 export function useContenido(id) {
@@ -7,8 +8,11 @@ export function useContenido(id) {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
   const [intento, setIntento] = useState(0)
+  const enLinea = useEnLinea()
 
   useEffect(() => {
+    // Sin conexión no se pide nada: se espera y se recarga solo cuando vuelve
+    if (!enLinea) return
     let activo = true
 
     async function cargar() {
@@ -28,7 +32,7 @@ export function useContenido(id) {
     return () => {
       activo = false
     }
-  }, [id, intento])
+  }, [id, intento, enLinea])
 
   function reintentar() {
     setIntento((n) => n + 1)
