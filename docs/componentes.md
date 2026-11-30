@@ -29,6 +29,16 @@ La pantalla principal: el carrusel «Popular this week» con los 5 contenidos m�
     - Chips (molécula, controlado: recibe `valor` y avisa con `onCambio`)
     - ListaContenidos (organismo) → FilaContenido (molécula) → EtiquetaTipo (átomo)
       - Vacio (átomo), si no hay contenidos de ese tipo
+
+
+- Buscar (pantalla, guarda el estado `texto` y `tipo`, y llama a `useBusqueda(texto)`)
+  - useBusqueda (hook) → pide los datos a `pedirBusqueda()` en api.js
+  - filtrarPorTexto y filtrarPorTipo (lógica) → filtran los resultados
+  - Chips (molécula) → permite cambiar el tipo
+  - ListaContenidos (organismo) → muestra FilaContenido (molécula)
+  - Vacio, Cargando y ErrorCarga → muestran los estados correspondientes
+
+
 ## Orden de construcción
 
 1. Lógica: `utils/contenidos.js`
@@ -45,7 +55,7 @@ Lo que comparten todas las pantallas. El árbol de rutas está en `docs/rutas.md
 |-------------------------------------------|-----------------------------------|-----------|----------------|
 | `<nav class="pestanas">` (index.html)     | components/BarraPestanas.jsx      | Organismo | —              |
 | cabecera + `<main id="app">` (index.html) | pages/Layout.jsx                  | Pantalla  | —              |
-| PantallaBuscar({ estado })                | pages/Buscar.jsx (provisional)    | Pantalla  | —              |
+| PantallaBuscar({ estado }) | pages/Buscar.jsx | Pantalla                  | — |
 | PantallaContenido({ estado, id })         | pages/Contenido.jsx               | Pantalla  | — (el id, con useParams) |
 | PantallaNoEncontrada()                    | pages/NoEncontrado.jsx            | Pantalla  | —              |
 | RUTAS y el `#` de la dirección (app.js)   | App.jsx con Routes y Route        | Rutas     | —              |
@@ -77,3 +87,34 @@ Los tres estados de los datos, iguales en todas las pantallas que piden a la API
   - si falla → ErrorCarga (molécula), con Reintentar
   - si no existe → NoEncontrado (pantalla, reutilizada)
   - si no → título, Caratula (átomo), EtiquetaTipo (átomo), artista · año y género
+
+
+## Buscar (Sprint 2)
+
+La pantalla Buscar permite consultar canciones, álbumes y podcasts en iTunes. Utiliza un hook propio para gestionar las peticiones y sus estados.
+
+| En la referencia | En React | Nivel | Qué hace |
+|---|---|---|---|
+| Búsqueda de contenidos | data/api.js: `pedirBusqueda(texto)` | Datos | Consulta canciones, álbumes y podcasts en iTunes y adapta los resultados |
+| — | hooks/useBusqueda.js | Hook | Gestiona la búsqueda, el debounce de 500 ms y los estados `{ resultados, cargando, error, reintentar }` |
+| PantallaBuscar({ estado }) | pages/Buscar.jsx | Pantalla | Controla el texto y el tipo seleccionado, y muestra los resultados |
+| Filtrar por tipo | utils/contenidos.js: `filtrarPorTipo` | Lógica | Filtra los resultados según el tipo seleccionado |
+| — | utils/contenidos.js: `filtrarPorTexto` | Lógica | Filtra los resultados por coincidencia de texto en el título o el artista |
+
+- Buscar (pantalla): utiliza un input controlado para guardar el texto y `useRef` para enfocar automáticamente el campo de búsqueda al entrar en la pantalla.
+  - Si el campo está vacío → Vacio: «Escribe para buscar».
+  - Si está buscando → Cargando: «Buscando…».
+  - Si falla la petición → ErrorCarga, con la opción de Reintentar.
+  - Si hay resultados → Chips para filtrar por tipo y ListaContenidos para mostrarlos.
+  - Si no hay coincidencias → Vacio: «Sin resultados».
+
+**Componentes reutilizados:**
+- Chips (molécula): permite seleccionar Todo, Canción, Álbum o Podcast.
+- ListaContenidos (organismo): muestra los resultados mediante FilaContenido.
+- Vacio, Cargando y ErrorCarga: muestran los diferentes estados de la pantalla.
+
+**Funcionamiento del hook `useBusqueda(texto)`:**
+- Espera 500 ms desde que se deja de escribir antes de realizar la petición (debounce).
+- Cancela el temporizador anterior si el usuario sigue escribiendo.
+- No realiza ninguna petición si el texto está vacío.
+- Devuelve los resultados y los estados de carga y error, además de la función `reintentar`.

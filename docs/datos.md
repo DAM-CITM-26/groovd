@@ -2,27 +2,31 @@
 
 ## Contenido
 
-Una canción, un álbum o un podcast. Es lo que muestra la pantalla de Inicio (en el carrusel y en la lista). En el Sprint 2, la API tendrá que devolver elementos con estos campos.
+Una canción, un álbum o un podcast. Es lo que muestra la pantalla de Inicio (en el carrusel y en la lista). En el Sprint 2, la API devuelve elementos con estos campos.
 
-| Campo           | Tipo   | Ejemplo          | Para qué                                              |
+| Campo           | Tipo   | Ejemplo          | Para qué                      |
 |-----------------|--------|------------------|-------------------------------------------------------|
-| id              | número | 1                | Identifica el contenido; es la `key` de las listas    |
-| titulo          | texto  | "Luz de agosto"  | El nombre de la canción, el álbum o el podcast        |
-| artista         | texto  | "Marea Baja"     | Quién lo hace                                         |
-| tipo            | texto  | "Canción"        | Uno de estos: "Canción", "Álbum" o "Podcast"          |
-| anio            | número | 2026             | Año de publicación                                    |
-| escuchasSemana  | número | 182000           | Escuchas de esta semana; ordena «Popular this week»   |
+| id              | texto | "6810810195"        | Identifica el contenido; es la `key` de las listas    |
+| titulo          | texto  | "Bonito, Bonito"  | Nombre de la canción, álbum o podcast |
+| artista         | texto  | "Thiago Navarro Music"   | Quién lo hace        |
+| tipo            | texto  | "Canción"        | Canción, Álbum o Podcast |
+| anio            | número | 2026             | Año de publicación           |
+| genero          | texto | "Pop en español"  | Género musical   |
+| imagen          | texto (URL) | "https://…"  | Carátula del contenido   |
+| puesto          | número | 1  | Posición en el top de iTunes; solo en los populares  |
 
 ### Ejemplo en JSON
 
 ```json
 {
-  "id": 1,
-  "titulo": "Luz de agosto",
-  "artista": "Marea Baja",
+  "id": "6810810195",
+  "titulo": "Bonito, Bonito",
+  "artista": "Thiago Navarro Music",
   "tipo": "Canción",
   "anio": 2026,
-  "escuchasSemana": 182000
+  "genero": "Pop en español",
+  "imagen": "https://…/170x170bb.png",
+  "puesto": 1
 }
 ```
 
@@ -88,3 +92,28 @@ En la ficha no hay `puesto`: solo existe en el top.
 - El id existe → el contenido adaptado.
 - El id no existe (`resultCount: 0`) o no es un número (`abc`) → `null` → la pantalla enseña «no encontrado». Si no es un número, ni siquiera se llama a la API.
 - iTunes falla o no hay conexión → `pedirContenido` lanza un `Error` → el hook enseña el error con «Reintentar».
+
+
+## Buscar contenidos (Sprint 2)
+
+La pantalla Buscar utiliza `pedirBusqueda(texto)` para consultar canciones, álbumes y podcasts en iTunes.
+
+Se realizan tres peticiones a `/search`, con un máximo de 10 resultados por tipo:
+
+| Tipo | Parámetros de búsqueda |
+|---|---|
+| Canciones | `media=music&entity=song` |
+| Álbumes | `media=music&entity=album` |
+| Podcasts | `media=podcast` |
+
+Ejemplo de dirección:
+
+`https://itunes.apple.com/search?term=rosal%C3%ADa&media=music&entity=song&limit=10&country=es`
+
+El texto se codifica con `encodeURIComponent(texto)` para que las búsquedas con espacios o caracteres especiales funcionen correctamente.
+
+Las respuestas se adaptan con `adaptarDeItunes`, igual que en la ficha. Finalmente, `pedirBusqueda` devuelve un único array con los resultados de las tres búsquedas.
+
+**Importante:** los resultados de búsqueda no tienen `puesto`, ya que no proceden de los tops de iTunes.
+
+Si la petición falla, `pedirBusqueda` lanza un `Error` y el hook `useBusqueda` gestiona el mensaje de error y la opción de reintentar.

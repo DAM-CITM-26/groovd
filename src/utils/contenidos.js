@@ -13,3 +13,12 @@ export function filtrarPorTipo(contenidos, tipo) {
   if (tipo === 'Todo') return contenidos
   return contenidos.filter((contenido) => contenido.tipo === tipo)
 }
+
+// Filtra los resultados que coinciden con el texto buscado
+export function filtrarPorTexto(contenidos, texto) {
+  const busqueda = texto.trim().toLowerCase()
+
+  return contenidos.filter((contenido) =>
+    `${contenido.titulo} ${contenido.artista}`.toLowerCase().includes(busqueda)
+  )
+}

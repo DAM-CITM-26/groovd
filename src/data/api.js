@@ -65,3 +65,20 @@ export async function pedirContenido(id) {
   if (datos.resultCount === 0) return null
   return adaptarDeItunes(datos.results[0])
 }
+
+
+async function buscarEn(texto, filtro) {
+    const respuesta = await fetch(`${ITUNES}/search?term=${encodeURIComponent(texto)}&${filtro}&limit=10&country=es`)
+    if (!respuesta.ok) throw new Error('No se ha podido buscar')
+
+    const datos = await respuesta.json()
+    return datos.results.map(adaptarDeItunes)
+}
+
+export async function pedirBusqueda(texto) {
+    const canciones = await buscarEn(texto, 'media=music&entity=song')
+    const albumes = await buscarEn(texto, 'media=music&entity=album')
+    const podcasts = await buscarEn(texto, 'media=podcast')
+
+    return [...canciones, ...albumes, ...podcasts]
+}
