@@ -8,12 +8,13 @@ const TOPS = `${ITUNES}/es/rss`
 // Un elemento del top de iTunes → un contenido con nuestros nombres
 function adaptarDelTop(entry, puesto, tipo) {
   const imagenes = entry['im:image']
+  const fecha = entry['im:releaseDate']
   return {
     id: entry.id.attributes['im:id'],
     titulo: entry['im:name'].label,
     artista: entry['im:artist'].label,
     tipo,
-    anio: Number(entry['im:releaseDate'].label.slice(0, 4)),
+    anio: fecha ? Number(fecha.label.slice(0, 4)) : null,
     genero: entry.category.attributes.label,
     imagen: imagenes[imagenes.length - 1].label,
     puesto,
