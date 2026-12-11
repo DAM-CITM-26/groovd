@@ -30,11 +30,13 @@ async function pedirTop(feed, tipo) {
   return datos.feed.entry.map((entry, i) => adaptarDelTop(entry, i + 1, tipo))
 }
 
-// Lo más popular de la semana: los 10 primeros de cada tipo
+// Lo más popular de la semana: los 10 primeros de cada tipo. Los pide a la vez con Promise.all
 export async function pedirPopulares() {
-  const canciones = await pedirTop('topsongs', 'Canción')
-  const albumes = await pedirTop('topalbums', 'Álbum')
-  const podcasts = await pedirTop('toppodcasts', 'Podcast')
+  const [canciones, albumes, podcasts] = await Promise.all([
+    pedirTop('topsongs', 'Canción'),
+    pedirTop('topalbums', 'Álbum'),
+    pedirTop('toppodcasts', 'Podcast'),
+  ])
   return [...canciones, ...albumes, ...podcasts]
 }
 
@@ -67,7 +69,6 @@ export async function pedirContenido(id) {
   return adaptarDeItunes(datos.results[0])
 }
 
-
 // Una búsqueda en iTunes con un filtro (canciones, álbumes o podcasts), adaptada a nuestro modelo.
 // El texto va con encodeURIComponent para que espacios y tildes no rompan la dirección.
 async function buscarEn(texto, filtro) {
@@ -77,10 +78,12 @@ async function buscarEn(texto, filtro) {
   return datos.results.map(adaptarDeItunes)
 }
 
-// Busca el texto en canciones, álbumes y podcasts (10 de cada) y los devuelve juntos
+// Busca el texto en canciones, álbumes y podcasts (10 de cada), los pide a la vez con Promise.all y los devuelve juntos
 export async function pedirBusqueda(texto) {
-  const canciones = await buscarEn(texto, 'media=music&entity=song')
-  const albumes = await buscarEn(texto, 'media=music&entity=album')
-  const podcasts = await buscarEn(texto, 'media=podcast')
+  const [canciones, albumes, podcasts] = await Promise.all([
+    buscarEn(texto, 'media=music&entity=song'),
+    buscarEn(texto, 'media=music&entity=album'),
+    buscarEn(texto, 'media=podcast'),
+  ])
   return [...canciones, ...albumes, ...podcasts]
 }
