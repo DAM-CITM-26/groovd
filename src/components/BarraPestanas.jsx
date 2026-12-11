@@ -9,6 +9,9 @@ export default function BarraPestanas() {
       <NavLink to="/buscar" className={({ isActive }) => (isActive ? 'activa' : '')}>
         <span aria-hidden="true">🔍</span>Buscar
       </NavLink>
+      <NavLink to="/biblioteca" className={({ isActive }) => (isActive ? 'activa' : '')}>
+        <span aria-hidden="true">💜</span>Biblioteca
+      </NavLink>
     </nav>
   )
 }
