@@ -315,7 +315,7 @@ main {
   transform: translateX(-50%);
   bottom: calc(var(--alto-pestanas) + var(--espacio-4));
   background: var(--color-texto);
-  color: #FFFFFF;
+  color: var(--color-fondo);
   padding: 10px 18px;
   border-radius: var(--radio);
   font-size: 0.9rem;
