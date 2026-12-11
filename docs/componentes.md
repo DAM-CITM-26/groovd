@@ -131,3 +131,20 @@ Si se va la conexión, la app lo avisa y, cuando vuelve, recarga sola los datos 
   - sin conexión, el efecto no pide nada (`if (!enLinea) return`) y se conservan los datos que ya se veían;
   - `enLinea` es una dependencia del efecto: al volver la conexión, el efecto se repite y los datos se recargan solos.
 - «Reintentar» se mantiene para cuando hay conexión pero la API falla (por ejemplo, al bloquear la petición en Network).
+
+
+## Guardados (Sprint 3)
+
+Lo que guarda el usuario se comparte entre pantallas con un Context y se recuerda con `localStorage`.
+
+| En la referencia | En React | Nivel | Qué hace |
+|---|---|---|---|
+| `alternar(lista, id)` (js/logica.js) | utils/biblioteca.js: `alternar`, `estaGuardado` | Lógica | `alternar` devuelve una lista nueva con el contenido añadido o quitado; `estaGuardado` dice si un id está en la lista |
+| `cargar()` y `guardar()` (js/app.js) | data/almacen.js | Datos | Las únicas lecturas y escrituras de `localStorage` (con JSON) |
+| `estado.meGusta` y `estado.pendientes` (js/app.js) | context/BibliotecaContext.js + context/BibliotecaProvider.jsx | Context | El Provider guarda las dos listas, las carga al abrir la app y las guarda cuando cambian (`useEffect`) |
+| — | hooks/useBiblioteca.js | Hook | `useContext(BibliotecaContext)`: devuelve `meGusta`, `pendientes`, `leGusta(id)`, `estaPendiente(id)`, `alternarMeGusta` y `alternarPendiente` |
+| Botones `me-gusta` y `pendiente` de PantallaContenido | components/BotonesGuardar.jsx | Molécula | Solo pinta: recibe `leGusta`, `pendiente`, `onMeGusta` y `onPendiente` (con `aria-pressed`) |
+
+- `main.jsx` envuelve `App` con `BibliotecaProvider`: todas las pantallas pueden usar `useBiblioteca()`.
+- Contenido (pantalla): la sección «Lo tuyo» con BotonesGuardar. Llama a `useBiblioteca()` antes de los `return` de cargando, error y no encontrado (regla de los hooks).
+- El Context va en un `.js` y el Provider en un `.jsx` aparte, para que el `.jsx` solo exporte un componente (regla `only-export-components` de oxlint).

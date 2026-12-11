@@ -1,6 +1,7 @@
 # Rutas
 
 La app usa React Router. Todas las rutas están dentro de una ruta padre con el `Layout`, que pinta lo que se repite en todas las pantallas (la cabecera y la barra de pestañas) y, en su `<Outlet />`, la pantalla de la dirección.
+
 Usamos `HashRouter`: las direcciones llevan `#` (`/groovd/#/buscar`). Así se puede recargar en cualquier pantalla de GitHub Pages, porque el servidor solo ve `/groovd/` y siempre devuelve `index.html`; la parte de detrás del `#` la lee React Router.
 
 ## Árbol de rutas
