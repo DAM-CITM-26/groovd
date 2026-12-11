@@ -16,6 +16,7 @@ Proyecto de React (Vite + JavaScript) de la asignatura Desarrollo de Aplicacione
 ```bash
 npm install
 npm run dev
+npm test`: pasa las pruebas unitarias (Vitest) de `src/utils/
 ```
 
 Y abrir http://localhost:5173 (en Chrome, modo móvil con F12 y Ctrl+Shift+M).
@@ -61,7 +62,7 @@ Todas las llamadas están en `src/data/api.js`, que adapta la respuesta a nuestr
 - `src/data/almacen.js`: las únicas lecturas y escrituras de `localStorage` (lo que guarda el usuario)
 - `src/context`: el Context de la biblioteca (me gusta y quiero escuchar) y su Provider
 - `src/hooks`: custom hooks con el estado y los efectos (`usePopulares`, `useContenido`, `useBusqueda`, `useEnLinea`, `useBiblioteca`)
-- `src/utils`: funciones puras (ordenar y filtrar)
+- `src/utils`: funciones puras (ordenar y filtrar) cada una con sus pruebas en un .test.js al lado
 - `src/components`: componentes reutilizables (átomos, moléculas y organismos), que solo pintan, y el `Layout` común a todas las pantallas
 - `src/pages`: una pantalla por fichero
 - `docs`: modelo de datos (`datos.md`), componentes de cada pantalla (`componentes.md`) y árbol de rutas (`rutas.md`)
