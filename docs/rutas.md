@@ -12,6 +12,7 @@ Usamos `HashRouter`: las direcciones llevan `#` (`/groovd/#/buscar`). Así se pu
     └── <Route element={<Layout />}>    cabecera + <Outlet /> + BarraPestanas
         ├── index            →  Inicio         /
         ├── buscar           →  Buscar         /buscar
+        ├── biblioteca       →  Biblioteca     /biblioteca
         ├── contenido/:id    →  Contenido      /contenido/6819148825
         └── *                →  NoEncontrado   cualquier otra dirección
 ```
@@ -22,7 +23,8 @@ Usamos `HashRouter`: las direcciones llevan `#` (`/groovd/#/buscar`). Así se pu
 | Dirección | Pantalla | Pestaña marcada | Qué hace |
 |---|---|---|---|
 | `/` | `pages/Inicio.jsx` | Inicio | Lo más popular y la lista por tipo |
-| `/buscar` | `pages/Buscar.jsx` | Buscar | Buscador (Sprint 2, en curso) |
+| `/buscar` | `pages/Buscar.jsx` | Buscar | Buscador con debounce y chips por tipo |
+| `/biblioteca` | `pages/Biblioteca.jsx` | Biblioteca | Lo que has guardado: chips «Me gusta» y «Quiero escuchar» (Sprint 3) |
 | `/contenido/:id` | `pages/Contenido.jsx` | — | Ficha de un contenido; el `id` se lee con `useParams` (llega como texto). Los datos llegan con useContenido(id); si el id no existe, enseña NoEncontrado |
 | `*` | `pages/NoEncontrado.jsx` | — | «Esta página no existe.» y enlace para volver al inicio |
 
