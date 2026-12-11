@@ -117,3 +117,36 @@ Las respuestas se adaptan con `adaptarDeItunes`, igual que en la ficha. Finalmen
 **Importante:** los resultados de búsqueda no tienen `puesto`, ya que no proceden de los tops de iTunes.
 
 Si la petición falla, `pedirBusqueda` lanza un `Error` y el hook `useBusqueda` gestiona el mensaje de error y la opción de reintentar.
+
+
+## Lo que guarda el usuario (Sprint 3)
+
+«Me gusta» y «quiero escuchar» se guardan en el navegador con `localStorage`, así se recuerdan al cerrar la app (también instalada en el móvil). Solo `src/data/almacen.js` lee y escribe en `localStorage`.
+
+| Clave en localStorage | Qué guarda | Valor inicial |
+|---|---|---|
+| `groovd-megusta` | Los contenidos que te gustan | `[]` |
+| `groovd-pendientes` | Los contenidos de «quiero escuchar» | `[]` |
+
+Cada lista guarda **el contenido entero** (con los campos del modelo de arriba), no solo su `id`:
+
+```json
+[
+  {
+    "id": "6812477273",
+    "titulo": "Flower In A Hurricane",
+    "artista": "…",
+    "tipo": "Canción",
+    "anio": 2026,
+    "genero": "Pop",
+    "imagen": "https://…/170x170bb.png",
+    "puesto": 1
+  }
+]
+```
+
+**Decisión:** en la referencia se guardaban solo los ids y la biblioteca los buscaba en `CONTENIDOS`. Nosotros no tenemos esa lista (los datos vienen de iTunes), así que había dos opciones:
+- Guardar solo los ids: la biblioteca tendría que pedir cada contenido a `/lookup`, y sin conexión no se vería nada.
+- **Guardar el contenido entero (elegida):** la biblioteca se pinta al momento, sin pedir nada a iTunes, también sin conexión.
+
+`localStorage` solo guarda texto: `guardar` lo pasa a JSON (`JSON.stringify`) y `cargar` lo lee (`JSON.parse`). Si no hay nada guardado o no se puede leer, `cargar` devuelve la lista vacía.

@@ -58,7 +58,9 @@ Todas las llamadas están en `src/data/api.js`, que adapta la respuesta a nuestr
 ## Carpetas
 
 - `src/data/api.js`: las únicas llamadas a la API (iTunes); adapta los datos a nuestros nombres
-- `src/hooks`: custom hooks con el estado y los efectos (`usePopulares`, `useContenido`, `useBusqueda`, `useEnLinea`)
+- `src/data/almacen.js`: las únicas lecturas y escrituras de `localStorage` (lo que guarda el usuario)
+- `src/context`: el Context de la biblioteca (me gusta y quiero escuchar) y su Provider
+- `src/hooks`: custom hooks con el estado y los efectos (`usePopulares`, `useContenido`, `useBusqueda`, `useEnLinea`, `useBiblioteca`)
 - `src/utils`: funciones puras (ordenar y filtrar)
 - `src/components`: componentes reutilizables (átomos, moléculas y organismos), que solo pintan, y el `Layout` común a todas las pantallas
 - `src/pages`: una pantalla por fichero
