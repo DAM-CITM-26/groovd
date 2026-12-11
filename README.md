@@ -60,6 +60,6 @@ Todas las llamadas están en `src/data/api.js`, que adapta la respuesta a nuestr
 - `src/data/api.js`: las únicas llamadas a la API (iTunes); adapta los datos a nuestros nombres
 - `src/hooks`: custom hooks con el estado y los efectos (`usePopulares`, `useContenido`, `useBusqueda`, `useEnLinea`)
 - `src/utils`: funciones puras (ordenar y filtrar)
-- `src/components`: componentes reutilizables (átomos, moléculas y organismos), que solo pintan
-- `src/pages`: una pantalla por fichero y el `Layout` común
+- `src/components`: componentes reutilizables (átomos, moléculas y organismos), que solo pintan, y el `Layout` común a todas las pantallas
+- `src/pages`: una pantalla por fichero
 - `docs`: modelo de datos (`datos.md`), componentes de cada pantalla (`componentes.md`) y árbol de rutas (`rutas.md`)

@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
-import BarraPestanas from '../components/BarraPestanas.jsx'
-import AvisoConexion from '../components/AvisoConexion.jsx'
+import BarraPestanas from './BarraPestanas.jsx'
+import AvisoConexion from './AvisoConexion.jsx'
 
 export default function Layout() {
   return (
