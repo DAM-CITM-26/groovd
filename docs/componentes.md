@@ -54,7 +54,7 @@ Lo que comparten todas las pantallas. El árbol de rutas está en `docs/rutas.md
 | En la referencia                          | En React                          | Nivel     | Props en React |
 |-------------------------------------------|-----------------------------------|-----------|----------------|
 | `<nav class="pestanas">` (index.html)     | components/BarraPestanas.jsx      | Organismo | —              |
-| cabecera + `<main id="app">` (index.html) | pages/Layout.jsx                  | Pantalla  | —              |
+| cabecera + `<main id="app">` (index.html) | components/Layout.jsx             | Organismo | —              |
 | PantallaBuscar({ estado }) | pages/Buscar.jsx | Pantalla                  | — |
 | PantallaContenido({ estado, id })         | pages/Contenido.jsx               | Pantalla  | — (el id, con useParams) |
 | PantallaNoEncontrada()                    | pages/NoEncontrado.jsx            | Pantalla  | —              |
@@ -126,7 +126,7 @@ Si se va la conexión, la app lo avisa y, cuando vuelve, recarga sola los datos 
 | — (ejemplo `useEnLinea` de la clase de API) | hooks/useEnLinea.js | Hook | Escucha los eventos `online` y `offline` del navegador en un `useEffect` (con su limpieza) y devuelve `true` o `false` |
 | — (ejemplo `AvisoConexion` de la clase de API) | components/AvisoConexion.jsx | Átomo | Solo pinta: si no hay conexión, «Sin conexión. Se actualizará solo cuando vuelva.» (clase `aviso`, `role="status"`) |
 
-- Layout (pantalla): pinta AvisoConexion debajo del `<main>`, así sale en todas las pantallas.
+- Layout (organismo): pinta AvisoConexion debajo del `<main>`, así sale en todas las pantallas.
 - usePopulares, useContenido y useBusqueda usan `useEnLinea()`:
   - sin conexión, el efecto no pide nada (`if (!enLinea) return`) y se conservan los datos que ya se veían;
   - `enLinea` es una dependencia del efecto: al volver la conexión, el efecto se repite y los datos se recargan solos.
