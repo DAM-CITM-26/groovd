@@ -148,3 +148,16 @@ Lo que guarda el usuario se comparte entre pantallas con un Context y se recuerd
 - `main.jsx` envuelve `App` con `BibliotecaProvider`: todas las pantallas pueden usar `useBiblioteca()`.
 - Contenido (pantalla): la sección «Lo tuyo» con BotonesGuardar. Llama a `useBiblioteca()` antes de los `return` de cargando, error y no encontrado (regla de los hooks).
 - El Context va en un `.js` y el Provider en un `.jsx` aparte, para que el `.jsx` solo exporte un componente (regla `only-export-components` de oxlint).
+
+
+## Biblioteca (Sprint 3)
+
+| En la referencia | En React | Nivel | Qué hace |
+|---|---|---|---|
+| PantallaBiblioteca({ estado }) | pages/Biblioteca.jsx | Pantalla | Chips «Me gusta» / «Quiero escuchar» y la lista de lo guardado |
+| estado.vistaBiblioteca | useState en Biblioteca ('Me gusta') | Estado | Baja a Chips como valor + onCambio |
+| estado.meGusta y estado.pendientes | useBiblioteca() (Context) | Context | Las listas guardadas, con el contenido entero |
+| Enlace `#/biblioteca` de la barra | NavLink en BarraPestanas | Organismo | La tercera pestaña |
+
+- Biblioteca (pantalla) reutiliza Chips (molécula) y ListaContenidos (organismo) → FilaContenido → Link a la ficha. Si la lista está vacía, Vacio: «Todavía no hay nada aquí. Añádelo desde la ficha.».
+- No tiene estados de carga ni de error: no pide nada a la API, lee lo guardado. Funciona sin conexión.
