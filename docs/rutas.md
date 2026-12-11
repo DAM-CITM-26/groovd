@@ -1,11 +1,12 @@
 # Rutas
 
 La app usa React Router. Todas las rutas están dentro de una ruta padre con el `Layout`, que pinta lo que se repite en todas las pantallas (la cabecera y la barra de pestañas) y, en su `<Outlet />`, la pantalla de la dirección.
+Usamos `HashRouter`: las direcciones llevan `#` (`/groovd/#/buscar`). Así se puede recargar en cualquier pantalla de GitHub Pages, porque el servidor solo ve `/groovd/` y siempre devuelve `index.html`; la parte de detrás del `#` la lee React Router.
 
 ## Árbol de rutas
 
 ```
-<BrowserRouter>                         main.jsx
+<HashRouter>                            main.jsx
 └── <Routes>                            App.jsx
     └── <Route element={<Layout />}>    cabecera + <Outlet /> + BarraPestanas
         ├── index            →  Inicio         /
@@ -28,5 +29,5 @@ La app usa React Router. Todas las rutas están dentro de una ruta padre con el 
 
 - **Barra de pestañas** (`components/BarraPestanas.jsx`): un `NavLink` por sección. `NavLink` da `isActive` y se usa para poner la clase `activa` del CSS. Inicio lleva `end` para no marcarse en las demás direcciones.
 - **Enlaces dentro de la app:** `Link` (por ejemplo, «Volver al inicio»). Cambian de pantalla sin recargar.
-- **En la referencia** las direcciones llevaban `#` (`#/buscar`) y `app.js` elegía la pantalla a mano; aquí lo hace React Router.
+- **En la referencia** las direcciones también llevaban `#` (`#/buscar`), pero `app.js` elegía la pantalla a mano; aquí lo hace React Router con `HashRouter`.
 - **A la ficha:** cada tarjeta del carrusel (`TarjetaPopular`) y cada fila de las listas (`FilaContenido`, en Inicio y en Buscar) es un `Link` a `/contenido/:id`.
