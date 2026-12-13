@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useContenido } from '../hooks/useContenido.js'
 import Cargando from '../components/Cargando.jsx'
@@ -7,15 +8,30 @@ import EtiquetaTipo from '../components/EtiquetaTipo.jsx'
 import NoEncontrado from './NoEncontrado.jsx'
 import { useBiblioteca } from '../hooks/useBiblioteca.js'
 import BotonesGuardar from '../components/BotonesGuardar.jsx'
+import PanelResena from '../components/PanelResena.jsx'
 
 export default function Contenido() {
   const { id } = useParams()
   const { contenido, cargando, error, reintentar } = useContenido(id)
-  const { leGusta, estaPendiente, alternarMeGusta, alternarPendiente } = useBiblioteca()
+  const { leGusta, estaPendiente, alternarMeGusta, alternarPendiente, resenaDe, publicarResena } = useBiblioteca()
+  const [abierto, setAbierto] = useState(false)
+  const [borrador, setBorrador] = useState({ puntuacion: 0, texto: '' })
 
   if (cargando) return <Cargando />
   if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} />
   if (!contenido) return <NoEncontrado />
+
+  const resena = resenaDe(contenido.id)
+
+  function abrirResena() {
+    setBorrador(resena ? { puntuacion: resena.puntuacion, texto: resena.texto } : { puntuacion: 0, texto: '' })
+    setAbierto(true)
+  }
+
+  function publicar() {
+    publicarResena({ contenidoId: contenido.id, ...borrador })
+    setAbierto(false)
+  }
 
   return (
     <article className="stack">
@@ -38,7 +54,19 @@ export default function Contenido() {
           onMeGusta={() => alternarMeGusta(contenido)}
           onPendiente={() => alternarPendiente(contenido)}
         />
+        <button type="button" className="btn" onClick={abrirResena}>
+          {resena ? 'Editar reseña' : '✍️ Escribir reseña'}
+        </button>
       </section>
+      {abierto && (
+        <PanelResena
+          titulo={contenido.titulo}
+          borrador={borrador}
+          onCambio={setBorrador}
+          onPublicar={publicar}
+          onCerrar={() => setAbierto(false)}
+        />
+      )}
     </article>
   )
 }

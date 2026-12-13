@@ -20,7 +20,15 @@ export default function PanelResena({ titulo, borrador, onCambio, onPublicar, on
             onChange={(e) => onCambio({ ...borrador, texto: e.target.value })}
           />
         </label>
-                {!valida && <p className="card-meta">Pon una puntuación para poder publicarla.</p>}
+        {!valida && <p className="card-meta">Pon una puntuación para poder publicarla.</p>}
+        <div className="row">
+          <button type="button" className="btn" onClick={onPublicar} disabled={!valida}>
+            Publicar
+          </button>
+          <button type="button" className="btn btn-secundario" onClick={onCerrar}>
+            Cancelar
+          </button>
+        </div>
       </div>
     </>
   )
