@@ -161,3 +161,21 @@ Lo que guarda el usuario se comparte entre pantallas con un Context y se recuerd
 
 - Biblioteca (pantalla) reutiliza Chips (molécula) y ListaContenidos (organismo) → FilaContenido → Link a la ficha. Si la lista está vacía, Vacio: «Todavía no hay nada aquí. Añádelo desde la ficha.».
 - No tiene estados de carga ni de error: no pide nada a la API, lee lo guardado. Funciona sin conexión.
+
+## Reseña (Sprint 3)
+
+| En la referencia | En React | Nivel | Props o qué hace |
+|---|---|---|---|
+| EstrellasPulsables | components/EstrellasPulsables.jsx | Molécula | valor, onCambio (controlado) |
+| Capas + Panel (la reseña) | components/PanelResena.jsx | Organismo | titulo, borrador, onCambio, onPublicar, onCerrar (solo pinta) |
+| estado.capa y estado.borrador | useState en pages/Contenido.jsx | Estado | abierto y borrador `{ puntuacion, texto }` |
+| estado.resenas | context/BibliotecaProvider.jsx | Context | resenas, publicarResena, resenaDe |
+| resenaValida (js/logica.js) y publicar-resena (js/app.js) | utils/resenas.js | Lógica | resenaValida, guardarResena, estrellas |
+
+- Contenido (pantalla): guarda `abierto` y `borrador`, y lee y publica la reseña con `useBiblioteca`
+  - si hay reseña → sus estrellas (`estrellas`) y su texto
+  - botón «✍️ Escribir reseña» o «Editar reseña» → abre el panel
+  - si está abierto → PanelResena (organismo)
+    - EstrellasPulsables (molécula)
+    - el textarea, dentro de su label
+    - el aviso si no hay puntuación, y Publicar (desactivado si no es válida) y Cancelar

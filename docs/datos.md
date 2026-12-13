@@ -150,3 +150,17 @@ Cada lista guarda **el contenido entero** (con los campos del modelo de arriba),
 - **Guardar el contenido entero (elegida):** la biblioteca se pinta al momento, sin pedir nada a iTunes, también sin conexión.
 
 `localStorage` solo guarda texto: `guardar` lo pasa a JSON (`JSON.stringify`) y `cargar` lo lee (`JSON.parse`). Si no hay nada guardado o no se puede leer, `cargar` devuelve la lista vacía.
+
+## Reseña (Sprint 3)
+
+Las reseñas las escribe el usuario en la ficha y se guardan en `localStorage` con la clave `groovd-resenas`, a través de `src/data/almacen.js`. Hay una sola reseña por contenido: si ya había una, la nueva la sustituye.
+
+| Campo | Tipo | Ejemplo | Qué es |
+|---|---|---|---|
+| `contenidoId` | texto | `'6810810195'` | El `id` del contenido reseñado |
+| `puntuacion` | número | `4` | Las estrellas, de 1 a 5 |
+| `texto` | texto | `'Me encanta'` | Lo que escribe el usuario (puede ir vacío) |
+
+```json
+{ "contenidoId": "6810810195", "puntuacion": 4, "texto": "Me encanta" }
+```
