@@ -9,6 +9,7 @@ import NoEncontrado from './NoEncontrado.jsx'
 import { useBiblioteca } from '../hooks/useBiblioteca.js'
 import BotonesGuardar from '../components/BotonesGuardar.jsx'
 import PanelResena from '../components/PanelResena.jsx'
+import { estrellas } from '../utils/resenas.js'
 
 export default function Contenido() {
   const { id } = useParams()
@@ -54,6 +55,12 @@ export default function Contenido() {
           onMeGusta={() => alternarMeGusta(contenido)}
           onPendiente={() => alternarPendiente(contenido)}
         />
+        {resena && (
+          <div>
+            <p aria-label={`${resena.puntuacion} de 5 estrellas`}>{estrellas(resena.puntuacion)}</p>
+            {resena.texto && <p>{resena.texto}</p>}
+          </div>
+        )}
         <button type="button" className="btn" onClick={abrirResena}>
           {resena ? 'Editar reseña' : '✍️ Escribir reseña'}
         </button>

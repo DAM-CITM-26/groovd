@@ -5,3 +5,7 @@ export function resenaValida(borrador) {
 export function guardarResena(resenas, resena) {
     return [...resenas.filter((resenaGuardada) => resenaGuardada.contenidoId !== resena.contenidoId), resena]
 }
+
+export function estrellas(puntuacion) {
+  return '★'.repeat(puntuacion) + '☆'.repeat(5 - puntuacion)
+}
