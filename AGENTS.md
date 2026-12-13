@@ -9,18 +9,20 @@ Si para hacer algo crees que hace falta una cosa que no está en «Permitido», 
 ## Stack
 
 - React con Vite y JavaScript. Los componentes son ficheros `.jsx`. Nada de TypeScript.
-- Los estilos son los de la referencia y están todos en `src/index.css`. En los componentes usamos esas clases con `className`. Los colores van en clases del CSS, no con `style`.
+- Los estilos de la referencia están en `src/index.css` (variables y clases que usan varios componentes). Desde el Sprint 3, el estilo propio de cada componente va en su CSS Module (`Componente.module.css`, al lado del `.jsx`). Los colores van en el CSS, no con `style`.
 - Los datos vienen de la API de iTunes, que no pide clave y funciona desde el navegador.
 - **Los componentes solo pintan.** Cada cosa va en su capa:
   - `src/data/api.js`: las únicas llamadas a `fetch`. Adapta la respuesta de iTunes a nuestros nombres y lanza un error si la respuesta no es correcta
+  - `src/data/almacen.js`: las únicas lecturas y escrituras de `localStorage` (`cargar` y `guardar`)
+  - `src/context`: el Context de la biblioteca (`BibliotecaContext.js`) y su Provider (`BibliotecaProvider.jsx`), con lo que guarda el usuario
   - `src/hooks`: los custom hooks (`.js`), con el estado, su lógica y los efectos (`useEffect`)
-  - `src/utils`: las funciones puras, las que filtran, ordenan o calculan
-  - `src/components`: los componentes que se reutilizan (átomos, moléculas y organismos). Solo pintan lo que reciben por props
-  - `src/pages`: las pantallas, una por fichero, y el `Layout` con la barra de pestañas
+  - `src/utils`: las funciones puras, las que filtran, ordenan o calculan. Cada fichero, con sus pruebas al lado (`.test.js`)
+  - `src/components`: los componentes que se reutilizan (átomos, moléculas y organismos). Solo pintan lo que reciben por props. Y el `Layout` con la barra de pestañas
+  - `src/pages`: las pantallas, una por fichero
   - `docs`: el modelo de datos (`datos.md`), el mapa de componentes (`componentes.md`) y el árbol de rutas (`rutas.md`)
-- No instales ninguna dependencia sin preguntarnos primero. En el Sprint 2 usamos `react-router-dom`.
+- No instales ninguna dependencia sin preguntarnos primero. Usamos `react-router-dom` (Sprint 2) y `vitest` (Sprint 3, solo para desarrollo).
 
-## Permitido (hasta el Sprint 2)
+## Permitido (hasta el Sprint 3)
 
 Del Sprint 1:
 
@@ -52,6 +54,16 @@ Nuevo en el Sprint 2:
 - `useNavigate`, para cambiar de pantalla después de una acción
 - `useRef`, para llegar a un elemento (por ejemplo, darle el foco), sin `document.querySelector`
 
+Nuevo en el Sprint 3:
+
+- Context: `createContext` (en un `.js`), el Provider (en un `.jsx` aparte) y `useContext` dentro de un custom hook (`useBiblioteca`), para lo que comparten varias pantallas
+- `localStorage`, solo desde `src/data/almacen.js`, con `JSON.stringify` y `JSON.parse`. El Provider lee al empezar (`useState(() => cargar(…))`) y guarda en un `useEffect` cuando cambia
+- CSS Modules: `import estilos from './Componente.module.css'` y `className={estilos.clase}`
+- Pruebas unitarias con Vitest de las funciones puras de `src/utils/` (`describe`, `it`, `expect`, `toBe` y `toEqual`), con casos normales y límite. Componentes y hooks no se prueban
+- `HashRouter` (en lugar de `BrowserRouter`), para poder recargar dentro de la app en GitHub Pages
+- Publicar en GitHub Pages con GitHub Actions, la app instalable (manifest e iconos en `public/`) y el service worker en `public/sw.js`, registrado en `main.jsx` solo en producción
+- Lighthouse sobre `npm run build` + `npm run preview` o la app publicada, nunca con `npm run dev`
+
 ## Prohibido
 
 Esto no se usa nunca:
@@ -65,11 +77,6 @@ Esto no se usa nunca:
 Esto todavía no, porque no lo hemos visto:
 
 - `useReducer`, `useMemo`, `useCallback` y cualquier otro hook que no esté en «Permitido»
-- Context (Sprint 3)
-- `localStorage` (Sprint 3)
-- CSS Modules (Sprint 3)
-- Tests con Vitest (Sprint 3)
-- Publicar en GitHub Pages (Sprint 3)
 
 Y librerías de fuera (Tailwind, librerías de componentes, axios…), solo si nos lo preguntas antes y te decimos que sí.
 
@@ -85,7 +92,7 @@ Queremos que seas un copiloto, no que nos hagas el trabajo. En la Sprint Review 
 - Si ves lógica dentro de un componente (un cálculo, un efecto, una llamada o estado con lógica), avísanos de que va en un hook, en `utils` o en `api.js`.
 - Nuestras props van en castellano y no se llaman como las nativas: `onCambio` y no `onChange`, `valor` y no `value`.
 - Si te pedimos el mensaje de un commit, hazlo así:
-  - Un título corto que empiece por `feat:`, `fix:`, `docs:`, `chore:`, `style:` o `refactor:`
+  - Un título corto que empiece por `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `style:` o `refactor:`
   - `Qué:` lo que se ha hecho
   - `Por qué:` para qué sirve
   - `Cómo:` cómo está hecho
@@ -99,12 +106,13 @@ Queremos que seas un copiloto, no que nos hagas el trabajo. En la Sprint Review 
 - **App:** Groovd — para descubrir música y podcasts, guardar lo que te gusta y escribir tus reseñas.
 - **Referencia:** https://dam-citm-26.github.io/referencias/groovd/ (el código está en https://github.com/DAM-CITM-26/referencias)
 - **API:** iTunes, sin clave: el top (`/es/rss/topsongs/…/json`), la búsqueda (`/search`) y el detalle (`/lookup?id=`).
-- **Pantallas del sprint en curso (Sprint 2):**
-  - Inicio, con los populares pedidos a iTunes y los chips por tipo
-  - Buscar (`/buscar`): buscador con debounce y pestañas de canciones, álbumes y podcasts
-  - Ficha (`/contenido/:id`): la pantalla de cada contenido, con su dirección
-  - No encontrado (`*`): una dirección o un contenido que no existe
-  - La barra de pestañas, en un layout común
+- **App publicada:** https://dam-citm-26.github.io/groovd/ (se publica sola al integrar en `main`)
+- **Pantallas del sprint en curso (Sprint 3):**
+  - Biblioteca (`/biblioteca`): «me gusta» y «quiero escuchar», que se recuerdan al cerrar la app
+  - Reseña, en un panel de la ficha: no se puede guardar sin puntuación
+  - La app publicada en GitHub Pages e instalable en el móvil, que abre sin conexión
+  - Pruebas con Vitest (al menos una por persona), Lighthouse y la prueba en el móvil
+  - Las de los Sprints 1 y 2 siguen: Inicio, Buscar, Ficha y No encontrado
 - **Modelo de datos:** `docs/datos.md`
 - **Componentes de cada pantalla:** `docs/componentes.md`
 - **Rutas:** `docs/rutas.md`
@@ -119,3 +127,9 @@ Queremos que seas un copiloto, no que nos hagas el trabajo. En la Sprint Review 
 - 25/11  Feedback del Sprint 1: los colores, en una clase del CSS mejor que con `style`; y una función con nombre claro (`ordenarPorEscuchas`) se lee mejor que un truco (`masEscuchados(lista, lista.length)`).
 - 30/11  `addEventListener` solo dentro de un hook, en un `useEffect` y con su `removeEventListener` en la limpieza (como `useEnLinea`); nunca en un componente.
 - 30/11  No filtres otra vez lo que ya filtra la API: filtrarPorTexto quitaba resultados buenos (tildes, coincidencias en la descripción).
+- 11/12  Feedback del Sprint 2: si varias peticiones no dependen unas de otras, `Promise.all` las lanza a la vez; y `Layout` no es una pantalla, va en `components`.
+- 11/12  En GitHub Pages, `base: '/groovd/'` en Vite y `HashRouter`: con `BrowserRouter`, recargar en `/buscar` da 404.
+- 11/12  El service worker solo funciona con `npm run build` + `npm run preview` o publicado, nunca con `npm run dev`. Para probar sin conexión, Network → Offline (y quitarlo también en Application → Service workers).
+- 11/12  Probad en el móvil de verdad: el aviso sin conexión era blanco sobre blanco (venía de la referencia) y solo se vio en el iPhone.
+- 11/12  El Context en un `.js` y el Provider en un `.jsx` aparte: si van juntos, oxlint avisa con `only-export-components`.
+- 13/12  Una prueba que solo mira el resultado no ve si la función cambia la lista que recibe: hay que comprobar también la lista original (con `push` o sin la copia antes de `sort`, sale en rojo).
