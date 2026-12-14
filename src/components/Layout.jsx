@@ -5,7 +5,7 @@ import AvisoConexion from './AvisoConexion.jsx'
 export default function Layout() {
   return (
     <>
-      <header className="cabecera">
+      <header className={estilos.cabecera}>
         <h1>Groovd</h1>
       </header>
       <main>

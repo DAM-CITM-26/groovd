@@ -1,0 +1,12 @@
+/* Carrusel: una fila que se desliza de lado */
+.carrusel {
+  display: flex;
+  gap: var(--espacio-3);
+  overflow-x: auto;                /* si no caben, scroll horizontal */
+  scroll-snap-type: x mandatory;   /* al soltar, encaja en una tarjeta */
+  padding-bottom: var(--espacio-2);
+}
+.carrusel > * {
+  flex: 0 0 min(70%, 260px);       /* se ve asomar la siguiente; en pantallas anchas, como mucho 260 px */
+  scroll-snap-align: start;
+}

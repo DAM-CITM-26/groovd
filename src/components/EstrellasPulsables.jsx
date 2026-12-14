@@ -11,7 +11,7 @@ export default function EstrellasPulsables({ valor, onCambio }) {
   ))
 
   return (
-    <div className="estrellas" role="group" aria-label="Puntuación">
+    <div className={estilos.estrellas} role="group" aria-label="Puntuación">
       {botones}
     </div>
   )
