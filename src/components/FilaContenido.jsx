@@ -5,11 +5,10 @@ import { ICONO_TIPO } from '../data/iconos.js'
 export default function FilaContenido({ contenido }) {
   return (
     <li>
-      <span className="avatar fondo-primario">
+      <span className={`${estilos.avatar} fondo-primario`}>
         {ICONO_TIPO[contenido.tipo]}
       </span>
-      <Link className="crece enlace-fila" to={`/contenido/${contenido.id}`}>
-        <h3>{contenido.titulo}</h3>
+      <Link className={estilos.enlace} to={`/contenido/${contenido.id}`}>        <h3>{contenido.titulo}</h3>
         <p className="card-meta">
           {contenido.artista} · {contenido.genero} · {contenido.anio}
         </p>
