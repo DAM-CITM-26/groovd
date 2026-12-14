@@ -179,3 +179,28 @@ Lo que guarda el usuario se comparte entre pantallas con un Context y se recuerd
     - EstrellasPulsables (molécula)
     - el textarea, dentro de su label
     - el aviso si no hay puntuación, y Publicar (desactivado si no es válida) y Cancelar
+
+
+## CSS Modules (Sprint 3)
+
+Cada componente con estilo propio tiene su CSS Module al lado (`Componente.module.css`). Se importa con `import estilos from './Componente.module.css'` y se usa con `className={estilos.clase}`; Vite le cambia el nombre a cada clase para que no choque con otra igual de otro componente.
+
+| Componente | CSS Module | Clases |
+|---|---|---|
+| Chips | Chips.module.css | `chips`, `chip`, `activo` |
+| EtiquetaTipo | EtiquetaTipo.module.css | `tag` |
+| Caratula | Caratula.module.css | `portada` (+ la global `fondo-primario`) |
+| BarraPestanas | BarraPestanas.module.css | `pestanas`, `activa` |
+| Layout | Layout.module.css | `cabecera` |
+| AvisoConexion | AvisoConexion.module.css | `aviso` |
+| CarruselPopular | CarruselPopular.module.css | `carrusel` |
+| TarjetaPopular | TarjetaPopular.module.css | `cuerpo` (la tarjeta sigue con la global `card`) |
+| ListaContenidos | ListaContenidos.module.css | `list` |
+| FilaContenido | FilaContenido.module.css | `avatar`, `enlace` |
+| Vacio, Cargando y ErrorCarga | Vacio.module.css (compartido) | `vacio`, `icono` |
+| EstrellasPulsables | EstrellasPulsables.module.css | `estrellas` |
+| PanelResena | PanelResena.module.css | `fondo`, `panel` (+ la global `stack`) |
+
+- En `src/index.css` se queda lo común: las variables del Style Guide (`:root`), `body`, `main`, los títulos y las clases que usan varios componentes o pantallas (`stack`, `row`, `seccion`, `card`, `card-meta`, `btn`, `btn-secundario`, `field`, `buscador`, `formulario`, `oculto`, `centrado`, `enlace-btn`, `fondo-primario`).
+- `TarjetaPopular` usa `.cuerpo > :last-child` para la etiqueta del tipo: la regla de antes (`.card-cuerpo .tag`) miraba la clase de otro componente, y con CSS Modules ya no la encontraría.
+- `Cargando` y `ErrorCarga` importan el módulo de `Vacio` porque pintan el mismo «estado vacío».
