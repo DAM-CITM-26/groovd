@@ -1,7 +1,7 @@
 // SERVICE WORKER · guarda los ficheros de la app para que se pueda abrir sin conexión.
 // Las peticiones a iTunes no se guardan: sin conexión, la app enseña su aviso.
 // Si cambia algo de este fichero, se sube la versión para que el móvil descargue la nueva.
-const VERSION = 'groovd-v1'
+const VERSION = 'groovd-v2'
 const FICHEROS = ['./', 'manifest.webmanifest', 'icono.svg', 'icono-192.png', 'icono-512.png']
 
 async function guardarFicheros() {
@@ -25,7 +25,11 @@ async function responder(peticion) {
     cache.put(peticion, respuesta.clone())
     return respuesta
   } catch {
-    return (await caches.match(peticion)) ?? (await caches.match('./'))
+    // ignoreVary: la copia sirve aunque la petición lleve otras cabeceras
+    const guardado = await caches.match(peticion, { ignoreVary: true })
+    // Si no está guardado y es una pantalla de la app, index.html (nunca para un CSS o un JS)
+    if (!guardado && peticion.mode === 'navigate') return caches.match('./')
+    return guardado
   }
 }
 
@@ -45,5 +49,3 @@ self.addEventListener('fetch', (evento) => {
   if (evento.request.method !== 'GET' || url.origin !== self.location.origin) return
   evento.respondWith(responder(evento.request))
 })
-
-
