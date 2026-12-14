@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { masPopulares } from './contenidos.js'
+import { masPopulares, filtrarPorTipo } from './contenidos.js'
 
 // Los datos de prueba: fijos, escritos aquí, con solo lo que mira la función (el puesto)
 const tercero = { id: 'a', puesto: 3 }
@@ -28,5 +28,29 @@ describe('masPopulares', () => {
     const lista = [tercero, primero, segundo]
     masPopulares(lista, 2)
     expect(lista).toEqual([tercero, primero, segundo])
+  })
+})
+
+
+// Los datos de prueba de filtrarPorTipo: solo lo que mira la función (el tipo)
+const cancion = { id: '1', tipo: 'Canción' }
+const album = { id: '2', tipo: 'Álbum' }
+const podcast = { id: '3', tipo: 'Podcast' }
+
+describe('filtrarPorTipo', () => {
+  // Caso normal: deja solo los del tipo elegido
+  it('deja solo los contenidos del tipo elegido', () => {
+    expect(filtrarPorTipo([cancion, album, podcast], 'Podcast')).toEqual([podcast])
+  })
+
+  // Caso límite: «Todo» es el chip que no filtra
+  it('con «Todo» no filtra', () => {
+    expect(filtrarPorTipo([cancion, album, podcast], 'Todo')).toEqual([cancion, album, podcast])
+  })
+
+  // Casos límite: la lista vacía y un tipo del que no hay ninguno
+  it('con la lista vacía, o si no hay ninguno de ese tipo, devuelve una lista vacía', () => {
+    expect(filtrarPorTipo([], 'Canción')).toEqual([])
+    expect(filtrarPorTipo([cancion, album], 'Podcast')).toEqual([])
   })
 })
