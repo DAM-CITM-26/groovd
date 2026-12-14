@@ -1,0 +1,3 @@
+/* Estado vacío (también lo usan Cargando y ErrorCarga) */
+.vacio { text-align: center; color: var(--color-texto-suave); padding: var(--espacio-5) var(--espacio-4); }
+.icono { font-size: 2.5rem; }
