@@ -6,8 +6,8 @@ export default function PanelResena({ titulo, borrador, onCambio, onPublicar, on
 
   return (
     <>
-      <div className="fondo" onClick={onCerrar}></div>
-      <div className="panel stack" role="dialog" aria-modal="true" aria-label={`Reseña de ${titulo}`}>
+      <div className={estilos.fondo} onClick={onCerrar}></div>
+      <div className={`${estilos.panel} stack`} role="dialog" aria-modal="true" aria-label={`Reseña de ${titulo}`}>
         <h2>Reseña de {titulo}</h2>
         <EstrellasPulsables
           valor={borrador.puntuacion}

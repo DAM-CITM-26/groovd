@@ -184,31 +184,10 @@ main {
   width: 100%;
 }
 
-/* Estrellas (las que se pulsan son botones) */
-.estrellas { color: var(--color-acento); letter-spacing: 2px; }
-.estrellas button { border: none; background: none; font-size: 1.6rem; color: var(--color-acento); cursor: pointer; padding: 0 2px; }
-
 /* Selector de cantidad − / + */
 .cantidad { display: flex; align-items: center; gap: var(--espacio-3); }
 .cantidad button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-borde); background: var(--color-superficie); font-size: 1.2rem; cursor: pointer; }
 .cantidad output { min-width: 2ch; text-align: center; font-weight: 700; }
-
-/* Fondo oscuro detrás de un panel o una ventana */
-.fondo { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.4); }
-
-/* Panel inferior */
-.panel {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 21;
-  max-height: 80vh;
-  overflow-y: auto;                /* si el contenido es largo, se desliza dentro */
-  background: var(--color-superficie);
-  border-radius: 16px 16px 0 0;
-  padding: var(--espacio-5) var(--espacio-4);
-}
 
 /* Ventana centrada */
 .modal {
