@@ -1,0 +1,14 @@
+/* Portada: la carátula, con el color de fondo mientras carga la imagen */
+.portada {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: #FFFFFF;
+}
+.portada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
