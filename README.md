@@ -97,6 +97,7 @@ Todas las llamadas están en `src/data/api.js`, que adapta la respuesta a nuestr
 - `src/hooks`: custom hooks con el estado y los efectos (`usePopulares`, `useContenido`, `useBusqueda`, `useEnLinea`, `useBiblioteca`)
 - `src/utils`: funciones puras (ordenar, filtrar, guardar), cada fichero con sus pruebas en un `.test.js` al lado
 - `src/components`: componentes reutilizables (átomos, moléculas y organismos), que solo pintan, y el `Layout` común a todas las pantallas. Cada uno con su estilo en su CSS Module (`Componente.module.css`)
+- `src/assets`: las imágenes que importa un componente (el logo de la cabecera)
 - `src/pages`: una pantalla por fichero
 - `src/index.css`: las variables del Style Guide y las clases que comparten varios componentes
 - `public/`: el manifest, los iconos y el service worker (`sw.js`), que se copian tal cual al publicar
