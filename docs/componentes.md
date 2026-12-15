@@ -191,7 +191,7 @@ Cada componente con estilo propio tiene su CSS Module al lado (`Componente.modul
 | EtiquetaTipo | EtiquetaTipo.module.css | `tag` |
 | Caratula | Caratula.module.css | `portada` (+ la global `fondo-primario`) |
 | BarraPestanas | BarraPestanas.module.css | `pestanas`, `activa` |
-| Layout | Layout.module.css | `cabecera` |
+| Layout | Layout.module.css | `cabecera`, `logo` |
 | AvisoConexion | AvisoConexion.module.css | `aviso` |
 | CarruselPopular | CarruselPopular.module.css | `carrusel` |
 | TarjetaPopular | TarjetaPopular.module.css | `cuerpo` (la tarjeta sigue con la global `card`) |
