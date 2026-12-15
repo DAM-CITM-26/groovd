@@ -1,3 +1,5 @@
+import estilos from './Chips.module.css'
+
 export default function Chips({ opciones, valor, onCambio }) {
   const botones = opciones.map((opcion) => (
     <button

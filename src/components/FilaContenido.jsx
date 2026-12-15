@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import EtiquetaTipo from './EtiquetaTipo.jsx'
 import { ICONO_TIPO } from '../data/iconos.js'
+import estilos from './FilaContenido.module.css'
 
 export default function FilaContenido({ contenido }) {
   return (

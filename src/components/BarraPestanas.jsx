@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import estilos from './BarraPestanas.module.css'
 
 export default function BarraPestanas() {
   return (

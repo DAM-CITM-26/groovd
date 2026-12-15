@@ -1,4 +1,5 @@
 import TarjetaPopular from './TarjetaPopular.jsx'
+import estilos from './CarruselPopular.module.css'
 
 export default function CarruselPopular({ contenidos }) {
   return (
