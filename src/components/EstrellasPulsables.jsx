@@ -1,3 +1,5 @@
+import estilos from './EstrellasPulsables.module.css'
+
 export default function EstrellasPulsables({ valor, onCambio }) {
   const botones = [1, 2, 3, 4, 5].map((numero) => (
     <button

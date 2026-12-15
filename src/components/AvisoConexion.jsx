@@ -1,4 +1,5 @@
 import { useEnLinea } from '../hooks/useEnLinea.js'
+import estilos from './AvisoConexion.module.css'
 
 export default function AvisoConexion() {
   const enLinea = useEnLinea()

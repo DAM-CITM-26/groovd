@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Caratula from './Caratula.jsx'
 import EtiquetaTipo from './EtiquetaTipo.jsx'
+import estilos from './TarjetaPopular.module.css'
 
 export default function TarjetaPopular({ contenido }) {
   return (

@@ -1,7 +1,9 @@
+import estilos from './Vacio.module.css'
+
 export default function Cargando({ texto }) {
   return (
-    <div className="vacio" role="status">
-      <p className="icono" aria-hidden="true">⏳</p>
+    <div className={estilos.vacio} role="status">
+      <p className={estilos.icono} aria-hidden="true">⏳</p>
       <p>{texto ?? 'Cargando…'}</p>
     </div>
   )

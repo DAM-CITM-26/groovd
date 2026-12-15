@@ -1,5 +1,6 @@
 import EstrellasPulsables from './EstrellasPulsables.jsx'
 import { resenaValida } from '../utils/resenas.js'
+	import estilos from './PanelResena.module.css'
 
 export default function PanelResena({ titulo, borrador, onCambio, onPublicar, onCerrar }) {
   const valida = resenaValida(borrador)
