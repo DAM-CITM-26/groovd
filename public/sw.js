@@ -1,7 +1,7 @@
 // SERVICE WORKER · guarda los ficheros de la app para que se pueda abrir sin conexión.
 // Las peticiones a iTunes no se guardan: sin conexión, la app enseña su aviso.
 // Si cambia algo de este fichero, se sube la versión para que el móvil descargue la nueva.
-const VERSION = 'groovd-v2'
+const VERSION = 'groovd-v3'
 const FICHEROS = ['./', 'manifest.webmanifest', 'icono.svg', 'icono-192.png', 'icono-512.png']
 
 async function guardarFicheros() {
