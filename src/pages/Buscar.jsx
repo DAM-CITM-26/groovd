@@ -20,6 +20,7 @@ export default function Buscar() {
 
   return (
     <div className="stack">
+      <h2>Buscar</h2>
       <label className="oculto" htmlFor="buscar">Buscar</label>
       <input
         id="buscar"
