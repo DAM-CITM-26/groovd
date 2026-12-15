@@ -128,7 +128,7 @@ Queremos que seas un copiloto, no que nos hagas el trabajo. En la Sprint Review 
 - 30/11  `addEventListener` solo dentro de un hook, en un `useEffect` y con su `removeEventListener` en la limpieza (como `useEnLinea`); nunca en un componente.
 - 30/11  No filtres otra vez lo que ya filtra la API: filtrarPorTexto quitaba resultados buenos (tildes, coincidencias en la descripción).
 - 11/12  Feedback del Sprint 2: si varias peticiones no dependen unas de otras, `Promise.all` las lanza a la vez; y `Layout` no es una pantalla, va en `components`.
-- 11/12  En GitHub Pages, `base: '/groovd/'` en Vite y `HashRouter`: con `BrowserRouter`, recargar en `/buscar` da 404.
+- 11/12  En GitHub Pages, `base: './'` en Vite (rutas relativas) y `HashRouter`: con `BrowserRouter`, recargar en `/buscar` da 404.
 - 11/12  El service worker solo funciona con `npm run build` + `npm run preview` o publicado, nunca con `npm run dev`. Para probar sin conexión, Network → Offline (y quitarlo también en Application → Service workers).
 - 11/12  Probad en el móvil de verdad: el aviso sin conexión era blanco sobre blanco (venía de la referencia) y solo se vio en el iPhone.
 - 11/12  El Context en un `.js` y el Provider en un `.jsx` aparte: si van juntos, oxlint avisa con `only-export-components`.
